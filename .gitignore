@@ -1,0 +1,26 @@
+# OS files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Backup files
+*.bak
+*.backup
+
+# Test artifacts
+*.pcapng.tmp
+*.log
+
+# Build artifacts (if adding build system later)
+build/
+dist/
+*.o
+*.so
+*.dll
+*.dylib
