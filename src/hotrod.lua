@@ -331,6 +331,66 @@ local f_event_custom_marker = ProtoField.uint8("hotrod.event.custom_marker", "Cu
 local f_event_command_retried = ProtoField.uint8("hotrod.event.command_retried", "Command Retried", base.DEC)
 local f_event_custom_data = ProtoField.bytes("hotrod.event.custom_data", "Custom Data")
 
+-- Error Response Fields
+local f_error_message = ProtoField.string("hotrod.error.message", "Error Message")
+local f_error_message_length = ProtoField.uint64("hotrod.error.message.length", "Error Message Length", base.DEC)
+
+-- Query Operation Fields
+local f_query_payload = ProtoField.bytes("hotrod.query.payload", "Query Payload (hex)")
+local f_query_payload_length = ProtoField.uint64("hotrod.query.payload.length", "Query Payload Length", base.DEC)
+local f_query_response_payload = ProtoField.bytes("hotrod.query.response_payload", "Response Payload (hex)")
+local f_query_response_payload_length = ProtoField.uint64("hotrod.query.response_payload.length", "Response Payload Length", base.DEC)
+
+-- Exec Operation Fields
+local f_exec_script_name = ProtoField.string("hotrod.exec.script_name", "Script Name")
+local f_exec_script_name_length = ProtoField.uint64("hotrod.exec.script_name.length", "Script Name Length", base.DEC)
+local f_exec_param_count = ProtoField.uint64("hotrod.exec.param_count", "Parameter Count", base.DEC)
+local f_exec_param_name = ProtoField.string("hotrod.exec.param.name", "Parameter Name")
+local f_exec_param_name_length = ProtoField.uint64("hotrod.exec.param.name.length", "Parameter Name Length", base.DEC)
+local f_exec_param_value = ProtoField.bytes("hotrod.exec.param.value", "Parameter Value (hex)")
+local f_exec_param_value_string = ProtoField.string("hotrod.exec.param.value.string", "Parameter Value (string)")
+local f_exec_param_value_length = ProtoField.uint64("hotrod.exec.param.value.length", "Parameter Value Length", base.DEC)
+local f_exec_result = ProtoField.bytes("hotrod.exec.result", "Result (hex)")
+local f_exec_result_string = ProtoField.string("hotrod.exec.result.string", "Result (string)")
+local f_exec_result_length = ProtoField.uint64("hotrod.exec.result.length", "Result Length", base.DEC)
+
+-- Authentication Operation Fields
+local f_auth_mech_count = ProtoField.uint64("hotrod.auth.mech_count", "Mechanism Count", base.DEC)
+local f_auth_mech = ProtoField.string("hotrod.auth.mechanism", "SASL Mechanism")
+local f_auth_mech_length = ProtoField.uint64("hotrod.auth.mechanism.length", "Mechanism Length", base.DEC)
+local f_auth_response_data = ProtoField.bytes("hotrod.auth.response_data", "Response Data (hex)")
+local f_auth_response_data_string = ProtoField.string("hotrod.auth.response_data.string", "Response Data (string)")
+local f_auth_response_data_length = ProtoField.uint64("hotrod.auth.response_data.length", "Response Data Length", base.DEC)
+local f_auth_completed = ProtoField.uint8("hotrod.auth.completed", "Authentication Completed", base.DEC)
+local f_auth_challenge_data = ProtoField.bytes("hotrod.auth.challenge_data", "Challenge Data (hex)")
+local f_auth_challenge_data_string = ProtoField.string("hotrod.auth.challenge_data.string", "Challenge Data (string)")
+local f_auth_challenge_data_length = ProtoField.uint64("hotrod.auth.challenge_data.length", "Challenge Data Length", base.DEC)
+
+-- Transaction Operation Fields (additional)
+local f_tx_xa_return_code = ProtoField.int32("hotrod.tx.xa_return_code", "XA Return Code", base.DEC)
+
+-- Client Listener Operation Fields
+local f_listener_id = ProtoField.bytes("hotrod.listener.id", "Listener ID (hex)")
+local f_listener_id_string = ProtoField.string("hotrod.listener.id.string", "Listener ID (string)")
+local f_listener_id_length = ProtoField.uint64("hotrod.listener.id.length", "Listener ID Length", base.DEC)
+local f_listener_include_state = ProtoField.uint8("hotrod.listener.include_state", "Include State", base.DEC)
+local f_listener_filter_factory = ProtoField.string("hotrod.listener.filter_factory", "Filter Factory Name")
+local f_listener_filter_factory_length = ProtoField.uint64("hotrod.listener.filter_factory.length", "Filter Factory Name Length", base.DEC)
+local f_listener_converter_factory = ProtoField.string("hotrod.listener.converter_factory", "Converter Factory Name")
+local f_listener_converter_factory_length = ProtoField.uint64("hotrod.listener.converter_factory.length", "Converter Factory Name Length", base.DEC)
+local f_listener_use_raw_data = ProtoField.uint8("hotrod.listener.use_raw_data", "Use Raw Data", base.DEC)
+local f_listener_event_interests = ProtoField.uint64("hotrod.listener.event_interests", "Event Type Interests", base.HEX)
+local f_listener_param_count = ProtoField.uint8("hotrod.listener.param_count", "Parameter Count", base.DEC)
+local f_listener_param = ProtoField.bytes("hotrod.listener.param", "Parameter (hex)")
+local f_listener_param_string = ProtoField.string("hotrod.listener.param.string", "Parameter (string)")
+local f_listener_param_length = ProtoField.uint64("hotrod.listener.param.length", "Parameter Length", base.DEC)
+local f_bloom_filter_bit_size = ProtoField.uint64("hotrod.bloom.bit_size", "Bloom Filter Bit Size", base.DEC)
+local f_bloom_filter_bits = ProtoField.bytes("hotrod.bloom.bits", "Bloom Filter Bits (hex)")
+local f_bloom_filter_bits_length = ProtoField.uint64("hotrod.bloom.bits.length", "Bloom Filter Bits Length", base.DEC)
+
+-- Counter Names Response Fields
+local f_counter_names_count = ProtoField.uint64("hotrod.counter.names.count", "Counter Names Count", base.DEC)
+
 -- Register all fields
 hotrod_protocol.fields = {
     f_magic,
@@ -365,7 +425,23 @@ hotrod_protocol.fields = {
     f_tx_xid_format, f_tx_xid_global_length, f_tx_xid_global, f_tx_xid_branch_length, f_tx_xid_branch,
     f_tx_one_phase, f_tx_recoverable, f_tx_timeout, f_tx_num_keys, f_tx_control_byte, f_tx_num_xids,
     f_event_listener_id, f_event_listener_id_string, f_event_listener_id_length,
-    f_event_custom_marker, f_event_command_retried, f_event_custom_data
+    f_event_custom_marker, f_event_command_retried, f_event_custom_data,
+    f_error_message, f_error_message_length,
+    f_query_payload, f_query_payload_length, f_query_response_payload, f_query_response_payload_length,
+    f_exec_script_name, f_exec_script_name_length, f_exec_param_count,
+    f_exec_param_name, f_exec_param_name_length, f_exec_param_value, f_exec_param_value_string, f_exec_param_value_length,
+    f_exec_result, f_exec_result_string, f_exec_result_length,
+    f_auth_mech_count, f_auth_mech, f_auth_mech_length,
+    f_auth_response_data, f_auth_response_data_string, f_auth_response_data_length,
+    f_auth_completed, f_auth_challenge_data, f_auth_challenge_data_string, f_auth_challenge_data_length,
+    f_tx_xa_return_code,
+    f_listener_id, f_listener_id_string, f_listener_id_length,
+    f_listener_include_state, f_listener_filter_factory, f_listener_filter_factory_length,
+    f_listener_converter_factory, f_listener_converter_factory_length,
+    f_listener_use_raw_data, f_listener_event_interests,
+    f_listener_param_count, f_listener_param, f_listener_param_string, f_listener_param_length,
+    f_bloom_filter_bit_size, f_bloom_filter_bits, f_bloom_filter_bits_length,
+    f_counter_names_count
 }
 
 -- ============================================================================
@@ -1324,6 +1400,581 @@ function parse_size_response(tvb, offset, tree, status)
     local size_item = tree:add(f_cache_size, tvb(offset, size_len))
     size_item:append_text(string.format(" (%d)", size))
     offset = offset + size_len
+
+    return offset
+end
+
+-- ============================================================================
+-- Query Operation (0x1F request, 0x20 response)
+-- ============================================================================
+
+-- QUERY Request (0x1F)
+function parse_query_request(tvb, offset, tree)
+    -- Query payload (lp_bytes)
+    offset = add_lp_bytes_with_length(tree, tvb, offset, f_query_payload, nil,
+        f_query_payload_length, "Query Payload")
+    return offset
+end
+
+-- QUERY Response (0x20)
+function parse_query_response(tvb, offset, tree, status)
+    if status ~= 0x00 then  -- Not SUCCESS
+        return offset
+    end
+
+    -- Response payload (lp_bytes)
+    offset = add_lp_bytes_with_length(tree, tvb, offset, f_query_response_payload, nil,
+        f_query_response_payload_length, "Response Payload")
+    return offset
+end
+
+-- ============================================================================
+-- Exec Operation (0x2B request, 0x2C response)
+-- ============================================================================
+
+-- EXEC Request (0x2B)
+function parse_exec_request(tvb, offset, tree)
+    -- Script name (lp_string)
+    offset = add_lp_string_with_length(tree, tvb, offset, f_exec_script_name,
+        f_exec_script_name_length, "Script Name")
+
+    -- Parameter count (vint)
+    local param_count, count_len = read_vint(tvb, offset)
+    if param_count == nil then
+        return offset
+    end
+    local count_item = tree:add(f_exec_param_count, tvb(offset, count_len))
+    count_item:append_text(string.format(" (%d)", param_count))
+    offset = offset + count_len
+
+    -- Parameters (array of name-value pairs)
+    for i = 1, param_count do
+        local param_tree = tree:add(tvb(offset, 0), string.format("Parameter %d", i))
+
+        -- Parameter name (lp_string)
+        local name_start = offset
+        offset = add_lp_string_with_length(param_tree, tvb, offset, f_exec_param_name,
+            f_exec_param_name_length, "Name")
+
+        -- Parameter value (lp_bytes + string)
+        local value_start = offset
+        offset = add_lp_bytes_with_length(param_tree, tvb, offset, f_exec_param_value, f_exec_param_value_string,
+            f_exec_param_value_length, "Value")
+
+        -- Update param_tree length
+        param_tree:set_len(offset - name_start)
+    end
+
+    return offset
+end
+
+-- EXEC Response (0x2C)
+function parse_exec_response(tvb, offset, tree, status)
+    if status ~= 0x00 then  -- Not SUCCESS
+        return offset
+    end
+
+    -- Result (lp_bytes + string)
+    offset = add_lp_bytes_with_length(tree, tvb, offset, f_exec_result, f_exec_result_string,
+        f_exec_result_length, "Result")
+    return offset
+end
+
+-- ============================================================================
+-- Error Response (0x50)
+-- ============================================================================
+
+-- ERROR Response (0x50)
+-- Contains error message for all error status codes
+function parse_error_response(tvb, offset, tree)
+    -- Error message (lp_string)
+    offset = add_lp_string_with_length(tree, tvb, offset, f_error_message,
+        f_error_message_length, "Error Message")
+    return offset
+end
+
+-- ============================================================================
+-- Conditional Operations
+-- ============================================================================
+
+-- REPLACE_IF_UNMODIFIED Request (0x09)
+function parse_replace_if_unmodified_request(tvb, offset, tree)
+    -- Key (lp_bytes)
+    offset = add_lp_bytes_with_length(tree, tvb, offset, f_key, f_key_string,
+        f_key_length, "Key")
+
+    -- Time units (u1)
+    local time_units = tvb(offset, 1):uint()
+    tree:add(f_time_units, tvb(offset, 1))
+    offset = offset + 1
+
+    -- Lifespan (vlong) - conditional
+    local lifespan_unit = bit.band(time_units, 0x0F)
+    if lifespan_unit < 0x07 then
+        local lifespan, lifespan_len = read_vlong(tvb, offset)
+        if lifespan ~= nil then
+            local lifespan_item = tree:add(f_lifespan, tvb(offset, lifespan_len))
+            lifespan_item:append_text(string.format(" (%d)", lifespan))
+            offset = offset + lifespan_len
+        end
+    end
+
+    -- Max idle (vlong) - conditional
+    local maxidle_unit = bit.rshift(bit.band(time_units, 0xF0), 4)
+    if maxidle_unit < 0x07 then
+        local max_idle, max_idle_len = read_vlong(tvb, offset)
+        if max_idle ~= nil then
+            local max_idle_item = tree:add(f_max_idle, tvb(offset, max_idle_len))
+            max_idle_item:append_text(string.format(" (%d)", max_idle))
+            offset = offset + max_idle_len
+        end
+    end
+
+    -- Entry version (s8)
+    tree:add(f_metadata_version, tvb(offset, 8))
+    offset = offset + 8
+
+    -- Value (lp_bytes)
+    offset = add_lp_bytes_with_length(tree, tvb, offset, f_value, f_value_string,
+        f_value_length, "Value")
+
+    return offset
+end
+
+-- REPLACE_IF_UNMODIFIED Response (0x0A)
+-- Same as PUT response - returns previous value with metadata in protocol 4.0+
+function parse_replace_if_unmodified_response(tvb, offset, tree, status, version)
+    return parse_put_response(tvb, offset, tree, status, version)
+end
+
+-- REMOVE_IF_UNMODIFIED Request (0x0D)
+function parse_remove_if_unmodified_request(tvb, offset, tree)
+    -- Key (lp_bytes)
+    offset = add_lp_bytes_with_length(tree, tvb, offset, f_key, f_key_string,
+        f_key_length, "Key")
+
+    -- Entry version (s8)
+    tree:add(f_metadata_version, tvb(offset, 8))
+    offset = offset + 8
+
+    return offset
+end
+
+-- REMOVE_IF_UNMODIFIED Response (0x0E)
+-- Same as REMOVE response - returns previous value with metadata in protocol 4.0+
+function parse_remove_if_unmodified_response(tvb, offset, tree, status, version)
+    return parse_remove_response(tvb, offset, tree, status, version)
+end
+
+-- ============================================================================
+-- Transaction Operations
+-- ============================================================================
+
+-- PREPARE Request (0x3B) - Old version, before PREPARE_V2
+-- No body - just header
+function parse_prepare_request(tvb, offset, tree)
+    -- No body
+    return offset
+end
+
+-- PREPARE Response (0x3C)
+function parse_prepare_response(tvb, offset, tree, status)
+    if status ~= 0x00 then  -- Not SUCCESS
+        return offset
+    end
+
+    -- XA Return Code (s4)
+    tree:add(f_tx_xa_return_code, tvb(offset, 4))
+    offset = offset + 4
+
+    return offset
+end
+
+-- COMMIT Request (0x3D)
+function parse_commit_request(tvb, offset, tree)
+    -- Transaction ID (XID)
+    local xid_start = offset
+    local xid_info, xid_len = parse_xid(tvb, offset, tree)
+    if xid_info ~= nil then
+        offset = offset + xid_len
+    end
+    return offset
+end
+
+-- COMMIT Response (0x3E)
+function parse_commit_response(tvb, offset, tree, status)
+    if status ~= 0x00 then  -- Not SUCCESS
+        return offset
+    end
+
+    -- XA Return Code (s4)
+    tree:add(f_tx_xa_return_code, tvb(offset, 4))
+    offset = offset + 4
+
+    return offset
+end
+
+-- ROLLBACK Request (0x3F)
+function parse_rollback_request(tvb, offset, tree)
+    -- Transaction ID (XID)
+    local xid_start = offset
+    local xid_info, xid_len = parse_xid(tvb, offset, tree)
+    if xid_info ~= nil then
+        offset = offset + xid_len
+    end
+    return offset
+end
+
+-- ROLLBACK Response (0x40)
+function parse_rollback_response(tvb, offset, tree, status)
+    if status ~= 0x00 then  -- Not SUCCESS
+        return offset
+    end
+
+    -- XA Return Code (s4)
+    tree:add(f_tx_xa_return_code, tvb(offset, 4))
+    offset = offset + 4
+
+    return offset
+end
+
+-- ============================================================================
+-- Authentication Operations
+-- ============================================================================
+
+-- AUTH_MECH_LIST Request (0x21)
+-- No body - just header
+function parse_auth_mech_list_request(tvb, offset, tree)
+    -- No body
+    return offset
+end
+
+-- AUTH_MECH_LIST Response (0x22)
+function parse_auth_mech_list_response(tvb, offset, tree, status)
+    if status ~= 0x00 then  -- Not SUCCESS
+        return offset
+    end
+
+    -- Mechanism count (vint)
+    local mech_count, count_len = read_vint(tvb, offset)
+    if mech_count == nil then
+        return offset
+    end
+    local count_item = tree:add(f_auth_mech_count, tvb(offset, count_len))
+    count_item:append_text(string.format(" (%d)", mech_count))
+    offset = offset + count_len
+
+    -- Mechanisms (array of lp_string)
+    for i = 1, mech_count do
+        offset = add_lp_string_with_length(tree, tvb, offset, f_auth_mech,
+            f_auth_mech_length, string.format("Mechanism %d", i))
+    end
+
+    return offset
+end
+
+-- AUTH Request (0x23)
+function parse_auth_request(tvb, offset, tree)
+    -- Mechanism (lp_string)
+    offset = add_lp_string_with_length(tree, tvb, offset, f_auth_mech,
+        f_auth_mech_length, "SASL Mechanism")
+
+    -- Response data (lp_bytes)
+    offset = add_lp_bytes_with_length(tree, tvb, offset, f_auth_response_data, f_auth_response_data_string,
+        f_auth_response_data_length, "Response Data")
+
+    return offset
+end
+
+-- AUTH Response (0x24)
+function parse_auth_response(tvb, offset, tree, status)
+    if status ~= 0x00 then  -- Not SUCCESS
+        return offset
+    end
+
+    -- Completed (u1)
+    tree:add(f_auth_completed, tvb(offset, 1))
+    offset = offset + 1
+
+    -- Challenge data (lp_bytes)
+    offset = add_lp_bytes_with_length(tree, tvb, offset, f_auth_challenge_data, f_auth_challenge_data_string,
+        f_auth_challenge_data_length, "Challenge Data")
+
+    return offset
+end
+
+-- ============================================================================
+-- Client Listener Operations
+-- ============================================================================
+
+-- Helper: Parse listener factory params
+function parse_listener_factory_params(tvb, offset, tree, label)
+    if offset >= tvb:len() then
+        return offset
+    end
+
+    -- Parameter count (u1)
+    local param_count = tvb(offset, 1):uint()
+    local count_item = tree:add(f_listener_param_count, tvb(offset, 1))
+    count_item:append_text(string.format(" (%d)", param_count))
+    offset = offset + 1
+
+    -- Parameters (array of lp_bytes)
+    for i = 1, param_count do
+        offset = add_lp_bytes_with_length(tree, tvb, offset, f_listener_param, f_listener_param_string,
+            f_listener_param_length, string.format("%s Parameter %d", label, i))
+    end
+
+    return offset
+end
+
+-- ADD_CLIENT_LISTENER Request (0x25)
+function parse_add_client_listener_request(tvb, offset, tree)
+    -- Listener ID (lp_bytes)
+    offset = add_lp_bytes_with_length(tree, tvb, offset, f_listener_id, f_listener_id_string,
+        f_listener_id_length, "Listener ID")
+
+    -- Include state (u1)
+    tree:add(f_listener_include_state, tvb(offset, 1))
+    offset = offset + 1
+
+    -- Filter factory name (lp_string)
+    local filter_name_offset = offset
+    local filter_name, filter_name_len = read_lp_string(tvb, offset)
+    offset = add_lp_string_with_length(tree, tvb, offset, f_listener_filter_factory,
+        f_listener_filter_factory_length, "Filter Factory Name")
+
+    -- Filter factory params (conditional - if name length > 0)
+    if filter_name ~= nil and #filter_name > 0 then
+        offset = parse_listener_factory_params(tvb, offset, tree, "Filter")
+    end
+
+    -- Converter factory name (lp_string)
+    local converter_name_offset = offset
+    local converter_name, converter_name_len = read_lp_string(tvb, offset)
+    offset = add_lp_string_with_length(tree, tvb, offset, f_listener_converter_factory,
+        f_listener_converter_factory_length, "Converter Factory Name")
+
+    -- Converter factory params (conditional - if name length > 0)
+    if converter_name ~= nil and #converter_name > 0 then
+        offset = parse_listener_factory_params(tvb, offset, tree, "Converter")
+    end
+
+    -- Use raw data (u1)
+    tree:add(f_listener_use_raw_data, tvb(offset, 1))
+    offset = offset + 1
+
+    -- Event type interests (vint) - bitmask
+    local interests, interests_len = read_vint(tvb, offset)
+    if interests ~= nil then
+        local interests_item = tree:add(f_listener_event_interests, tvb(offset, interests_len))
+        local event_types = {}
+        if bit.band(interests, 0x01) ~= 0 then table.insert(event_types, "CREATED") end
+        if bit.band(interests, 0x02) ~= 0 then table.insert(event_types, "MODIFIED") end
+        if bit.band(interests, 0x04) ~= 0 then table.insert(event_types, "REMOVED") end
+        if bit.band(interests, 0x08) ~= 0 then table.insert(event_types, "EXPIRED") end
+        if #event_types > 0 then
+            interests_item:append_text(string.format(" (%s)", table.concat(event_types, ", ")))
+        end
+        offset = offset + interests_len
+    end
+
+    return offset
+end
+
+-- ADD_CLIENT_LISTENER Response (0x26) - No body (status only)
+function parse_add_client_listener_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- REMOVE_CLIENT_LISTENER Request (0x27)
+function parse_remove_client_listener_request(tvb, offset, tree)
+    -- Listener ID (lp_bytes)
+    offset = add_lp_bytes_with_length(tree, tvb, offset, f_listener_id, f_listener_id_string,
+        f_listener_id_length, "Listener ID")
+    return offset
+end
+
+-- REMOVE_CLIENT_LISTENER Response (0x28) - No body (status only)
+function parse_remove_client_listener_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- ADD_BLOOM_FILTER_LISTENER Request (0x41)
+function parse_add_bloom_filter_listener_request(tvb, offset, tree)
+    -- Listener ID (lp_bytes)
+    offset = add_lp_bytes_with_length(tree, tvb, offset, f_listener_id, f_listener_id_string,
+        f_listener_id_length, "Listener ID")
+
+    -- Bloom filter bit size (vint)
+    local bit_size, size_len = read_vint(tvb, offset)
+    if bit_size ~= nil then
+        local size_item = tree:add(f_bloom_filter_bit_size, tvb(offset, size_len))
+        size_item:append_text(string.format(" (%d bits)", bit_size))
+        offset = offset + size_len
+    end
+
+    return offset
+end
+
+-- ADD_BLOOM_FILTER_LISTENER Response (0x42) - No body (status only)
+function parse_add_bloom_filter_listener_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- UPDATE_BLOOM_FILTER Request (0x43)
+function parse_update_bloom_filter_request(tvb, offset, tree)
+    -- Bloom filter bits (lp_bytes)
+    offset = add_lp_bytes_with_length(tree, tvb, offset, f_bloom_filter_bits, nil,
+        f_bloom_filter_bits_length, "Bloom Filter Bits")
+    return offset
+end
+
+-- UPDATE_BLOOM_FILTER Response (0x44) - No body (status only)
+function parse_update_bloom_filter_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- ============================================================================
+-- Status-Only Response Operations
+-- ============================================================================
+
+-- CLEAR Response (0x14) - No body
+function parse_clear_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- ITERATION_END Response (0x36) - No body
+function parse_iteration_end_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- COUNTER_CREATE Response (0x4C) - No body
+function parse_counter_create_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- COUNTER_IS_DEFINED Response (0x51) - No body
+function parse_counter_is_defined_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- COUNTER_RESET Response (0x55) - No body
+function parse_counter_reset_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- COUNTER_ADD_LISTENER Response (0x5B) - No body
+function parse_counter_add_listener_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- COUNTER_REMOVE_LISTENER Response (0x5D) - No body
+function parse_counter_remove_listener_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- COUNTER_REMOVE Response (0x5F) - No body
+function parse_counter_remove_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- MULTIMAP_PUT Response (0x6C) - No body
+function parse_multimap_put_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- FORGET_TX Response (0x7A) - No body
+function parse_forget_tx_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- COUNTER_GET_NAMES Response (0x65) - HAS BODY!
+function parse_counter_get_names_response(tvb, offset, tree, status)
+    if status ~= 0x00 then  -- Not SUCCESS
+        return offset
+    end
+
+    -- Counter count (vint)
+    local count, count_len = read_vint(tvb, offset)
+    if count == nil then
+        return offset
+    end
+    local count_item = tree:add(f_counter_names_count, tvb(offset, count_len))
+    count_item:append_text(string.format(" (%d)", count))
+    offset = offset + count_len
+
+    -- Counter names (array of lp_string)
+    for i = 1, count do
+        offset = add_lp_string_with_length(tree, tvb, offset, f_counter_name,
+            f_counter_name_length, string.format("Counter Name %d", i))
+    end
+
+    return offset
+end
+
+-- ============================================================================
+-- Stream Operations (Protocol 4.1) - Remaining
+-- ============================================================================
+
+-- GET_STREAM_END Response (0xE4) - No body
+function parse_get_stream_end_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- GET_STREAM_NEXT Response (0xE6) - HAS BODY!
+function parse_get_stream_next_response(tvb, offset, tree, status)
+    if status ~= 0x00 then  -- Not SUCCESS
+        return offset
+    end
+
+    -- Stream ID (s4)
+    tree:add(f_stream_id, tvb(offset, 4))
+    offset = offset + 4
+
+    -- Complete flag (u1)
+    tree:add(f_stream_complete, tvb(offset, 1))
+    offset = offset + 1
+
+    -- Value chunk (lp_bytes)
+    offset = add_lp_bytes_with_length(tree, tvb, offset, f_value, f_value_string,
+        f_value_length, "Value Chunk")
+
+    return offset
+end
+
+-- PUT_STREAM_NEXT Response (0xEC) - No body
+function parse_put_stream_next_response(tvb, offset, tree, status)
+    -- No body - status in header
+    return offset
+end
+
+-- PUT_STREAM_START Response (0xEE) - HAS BODY!
+function parse_put_stream_start_response_ex(tvb, offset, tree, status)
+    -- Note: there's already a parse_put_stream_start_response that we're using
+    -- This is the correct implementation - it just returns stream_id
+    if status ~= 0x00 then  -- Not SUCCESS
+        return offset
+    end
+
+    -- Stream ID (s4)
+    tree:add(f_stream_id, tvb(offset, 4))
+    offset = offset + 4
 
     return offset
 end
@@ -2772,8 +3423,12 @@ function hotrod_protocol.dissector(tvb, pinfo, tree)
             offset = parse_put_if_absent_request(tvb, offset, subtree)
         elseif header_info.opcode == 0x07 then  -- REPLACE
             offset = parse_replace_request(tvb, offset, subtree)
+        elseif header_info.opcode == 0x09 then  -- REPLACE_IF_UNMODIFIED
+            offset = parse_replace_if_unmodified_request(tvb, offset, subtree)
         elseif header_info.opcode == 0x0B then  -- REMOVE
             offset = parse_remove_request(tvb, offset, subtree)
+        elseif header_info.opcode == 0x0D then  -- REMOVE_IF_UNMODIFIED
+            offset = parse_remove_if_unmodified_request(tvb, offset, subtree)
         elseif header_info.opcode == 0x0F then  -- CONTAINS_KEY
             offset = parse_contains_key_request(tvb, offset, subtree)
         elseif header_info.opcode == 0x1B then  -- GET_WITH_METADATA
@@ -2782,6 +3437,18 @@ function hotrod_protocol.dissector(tvb, pinfo, tree)
             offset = parse_bulk_get_request(tvb, offset, subtree)
         elseif header_info.opcode == 0x1D then  -- BULK_GET_KEYS
             offset = parse_bulk_get_keys_request(tvb, offset, subtree)
+        elseif header_info.opcode == 0x1F then  -- QUERY
+            offset = parse_query_request(tvb, offset, subtree)
+        elseif header_info.opcode == 0x21 then  -- AUTH_MECH_LIST
+            offset = parse_auth_mech_list_request(tvb, offset, subtree)
+        elseif header_info.opcode == 0x23 then  -- AUTH
+            offset = parse_auth_request(tvb, offset, subtree)
+        elseif header_info.opcode == 0x25 then  -- ADD_CLIENT_LISTENER
+            offset = parse_add_client_listener_request(tvb, offset, subtree)
+        elseif header_info.opcode == 0x27 then  -- REMOVE_CLIENT_LISTENER
+            offset = parse_remove_client_listener_request(tvb, offset, subtree)
+        elseif header_info.opcode == 0x2B then  -- EXEC
+            offset = parse_exec_request(tvb, offset, subtree)
         elseif header_info.opcode == 0x2D then  -- PUT_ALL
             offset = parse_put_all_request(tvb, offset, subtree)
         elseif header_info.opcode == 0x2F then  -- GET_ALL
@@ -2792,6 +3459,16 @@ function hotrod_protocol.dissector(tvb, pinfo, tree)
             offset = parse_iteration_next_request(tvb, offset, subtree)
         elseif header_info.opcode == 0x35 then  -- ITERATION_END
             offset = parse_iteration_end_request(tvb, offset, subtree)
+        elseif header_info.opcode == 0x3B then  -- PREPARE
+            offset = parse_prepare_request(tvb, offset, subtree)
+        elseif header_info.opcode == 0x3D then  -- COMMIT
+            offset = parse_commit_request(tvb, offset, subtree)
+        elseif header_info.opcode == 0x3F then  -- ROLLBACK
+            offset = parse_rollback_request(tvb, offset, subtree)
+        elseif header_info.opcode == 0x41 then  -- ADD_BLOOM_FILTER_LISTENER
+            offset = parse_add_bloom_filter_listener_request(tvb, offset, subtree)
+        elseif header_info.opcode == 0x43 then  -- UPDATE_BLOOM_FILTER
+            offset = parse_update_bloom_filter_request(tvb, offset, subtree)
         elseif header_info.opcode == 0x4B then  -- COUNTER_CREATE
             offset = parse_counter_create_request(tvb, offset, subtree)
         elseif header_info.opcode == 0x4D then  -- COUNTER_GET_CONFIGURATION
@@ -2873,10 +3550,16 @@ function hotrod_protocol.dissector(tvb, pinfo, tree)
             offset = parse_put_if_absent_response(tvb, offset, subtree, header_info.status, version)
         elseif header_info.opcode == 0x08 then  -- REPLACE response
             offset = parse_replace_response(tvb, offset, subtree, header_info.status, version)
+        elseif header_info.opcode == 0x0A then  -- REPLACE_IF_UNMODIFIED response
+            offset = parse_replace_if_unmodified_response(tvb, offset, subtree, header_info.status, version)
         elseif header_info.opcode == 0x0C then  -- REMOVE response
             offset = parse_remove_response(tvb, offset, subtree, header_info.status, version)
+        elseif header_info.opcode == 0x0E then  -- REMOVE_IF_UNMODIFIED response
+            offset = parse_remove_if_unmodified_response(tvb, offset, subtree, header_info.status, version)
         elseif header_info.opcode == 0x10 then  -- CONTAINS_KEY response
             offset = parse_contains_key_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x14 then  -- CLEAR response
+            offset = parse_clear_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x18 then  -- PING response
             offset = parse_ping_response(tvb, offset, subtree)
         elseif header_info.opcode == 0x16 then  -- STATS response
@@ -2889,6 +3572,18 @@ function hotrod_protocol.dissector(tvb, pinfo, tree)
             offset = parse_bulk_get_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x1E then  -- BULK_GET_KEYS response
             offset = parse_bulk_get_keys_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x20 then  -- QUERY response
+            offset = parse_query_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x22 then  -- AUTH_MECH_LIST response
+            offset = parse_auth_mech_list_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x24 then  -- AUTH response
+            offset = parse_auth_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x26 then  -- ADD_CLIENT_LISTENER response
+            offset = parse_add_client_listener_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x28 then  -- REMOVE_CLIENT_LISTENER response
+            offset = parse_remove_client_listener_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x2C then  -- EXEC response
+            offset = parse_exec_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x2E then  -- PUT_ALL response
             offset = parse_put_all_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x30 then  -- GET_ALL response
@@ -2897,20 +3592,50 @@ function hotrod_protocol.dissector(tvb, pinfo, tree)
             offset = parse_iteration_start_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x34 then  -- ITERATION_NEXT response
             offset = parse_iteration_next_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x36 then  -- ITERATION_END response
+            offset = parse_iteration_end_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x3C then  -- PREPARE response
+            offset = parse_prepare_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x3E then  -- COMMIT response
+            offset = parse_commit_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x40 then  -- ROLLBACK response
+            offset = parse_rollback_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x42 then  -- ADD_BLOOM_FILTER_LISTENER response
+            offset = parse_add_bloom_filter_listener_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x44 then  -- UPDATE_BLOOM_FILTER response
+            offset = parse_update_bloom_filter_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x4C then  -- COUNTER_CREATE response
+            offset = parse_counter_create_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x4E then  -- COUNTER_GET_CONFIGURATION response
             offset = parse_counter_get_configuration_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x50 then  -- ERROR response
+            offset = parse_error_response(tvb, offset, subtree)
+        elseif header_info.opcode == 0x51 then  -- COUNTER_IS_DEFINED response
+            offset = parse_counter_is_defined_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x53 then  -- COUNTER_ADD_AND_GET response
             offset = parse_counter_value_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x55 then  -- COUNTER_RESET response
+            offset = parse_counter_reset_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x57 then  -- COUNTER_GET_VALUE response
             offset = parse_counter_value_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x59 then  -- COUNTER_CAS response
             offset = parse_counter_value_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x5B then  -- COUNTER_ADD_LISTENER response
+            offset = parse_counter_add_listener_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x5D then  -- COUNTER_REMOVE_LISTENER response
+            offset = parse_counter_remove_listener_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x5F then  -- COUNTER_REMOVE response
+            offset = parse_counter_remove_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x65 then  -- COUNTER_GET_NAMES response
+            offset = parse_counter_get_names_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x80 then  -- COUNTER_GET_AND_SET response
             offset = parse_counter_value_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x68 then  -- MULTIMAP_GET response
             offset = parse_multimap_get_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x6A then  -- MULTIMAP_GET_WITH_METADATA response
             offset = parse_multimap_get_with_metadata_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0x6C then  -- MULTIMAP_PUT response
+            offset = parse_multimap_put_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x6E then  -- MULTIMAP_REMOVE_KEY response
             offset = parse_multimap_contains_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x70 then  -- MULTIMAP_REMOVE_ENTRY response
@@ -2923,12 +3648,20 @@ function hotrod_protocol.dissector(tvb, pinfo, tree)
             offset = parse_multimap_contains_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x78 then  -- MULTIMAP_CONTAINS_VALUE response
             offset = parse_multimap_contains_response(tvb, offset, subtree, header_info.status)
-        elseif header_info.opcode == 0xEA then  -- GET_STREAM_START response
+        elseif header_info.opcode == 0x7A then  -- FORGET_TX response
+            offset = parse_forget_tx_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0xE4 then  -- GET_STREAM_END response
+            offset = parse_get_stream_end_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0xE6 then  -- GET_STREAM_NEXT response
+            offset = parse_get_stream_next_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0xE8 then  -- GET_STREAM_START response
             offset = parse_get_stream_start_response(tvb, offset, subtree, header_info.status)
-        elseif header_info.opcode == 0xE8 then  -- GET_STREAM_NEXT response
+        elseif header_info.opcode == 0xEA then  -- GET_STREAM_START response (duplicate?)
             offset = parse_get_stream_start_response(tvb, offset, subtree, header_info.status)
-        elseif header_info.opcode == 0xF0 then  -- PUT_STREAM_START response
-            offset = parse_put_stream_start_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0xEC then  -- PUT_STREAM_NEXT response
+            offset = parse_put_stream_next_response(tvb, offset, subtree, header_info.status)
+        elseif header_info.opcode == 0xEE then  -- PUT_STREAM_START response
+            offset = parse_put_stream_start_response_ex(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x7C then  -- FETCH_IN_DOUBT_TX response
             offset = parse_fetch_in_doubt_response(tvb, offset, subtree, header_info.status)
         elseif header_info.opcode == 0x7E then  -- PREPARE_V2 response
