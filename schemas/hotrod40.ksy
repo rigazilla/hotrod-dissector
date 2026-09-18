@@ -585,12 +585,13 @@ types:
         type: lp_bytes
       - id: time_units
         type: u1
+        # High nibble (bits 4-7): lifespan time unit, Low nibble (bits 0-3): maxIdle time unit
       - id: lifespan
         type: vlong
-        if: (time_units & 0x0F) < 0x07
+        if: (time_units >> 4) < 0x07
       - id: max_idle
         type: vlong
-        if: ((time_units >> 4) & 0x0F) < 0x07
+        if: (time_units & 0x0F) < 0x07
       - id: entry_version
         type: s8
       - id: value

@@ -1509,7 +1509,7 @@ function parse_replace_if_unmodified_request(tvb, offset, tree)
     offset = offset + 1
 
     -- Lifespan (vlong) - conditional
-    local lifespan_unit = bit.band(time_units, 0x0F)
+    local lifespan_unit = bit.rshift(time_units, 4)
     if lifespan_unit < 0x07 then
         local lifespan, lifespan_len = read_vlong(tvb, offset)
         if lifespan ~= nil then
@@ -1520,7 +1520,7 @@ function parse_replace_if_unmodified_request(tvb, offset, tree)
     end
 
     -- Max idle (vlong) - conditional
-    local maxidle_unit = bit.rshift(bit.band(time_units, 0xF0), 4)
+    local maxidle_unit = bit.band(time_units, 0x0F)
     if maxidle_unit < 0x07 then
         local max_idle, max_idle_len = read_vlong(tvb, offset)
         if max_idle ~= nil then
